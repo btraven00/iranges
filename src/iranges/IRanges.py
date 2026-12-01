@@ -1869,7 +1869,7 @@ class IRanges(ut.BiocObject):
         delete_index: bool = True,
         num_threads: int = 1,
     ) -> Union[np.ndarray, BiocFrame]:
-        """Find nearest positions that are upstream/precede each query range.
+        """For each query range, find the nearest range in self that it precedes (self is downstream).
 
         Args:
             query:
@@ -1890,13 +1890,13 @@ class IRanges(ut.BiocObject):
         Returns:
             If select="first":
                 A numpy array of integers with length matching query, containing indices
-                into self for the closest upstream position of each query range. Value may be
+                into self for the closest downstream range of each query range. Value may be
                 None if there are no matches.
             If select="all":
                 A BiocFrame with two columns:
                 - query_hits: Indices into query ranges
-                - self_hits: Corresponding indices into self ranges that are upstream
-                Each row represents a query-self pair where self precedes query.
+                - self_hits: Corresponding indices into self ranges that are downstream
+                Each row represents a query-self pair where query precedes self.
         """
 
         if not isinstance(query, IRanges):
@@ -1931,7 +1931,7 @@ class IRanges(ut.BiocObject):
         delete_index: bool = True,
         num_threads: int = 1,
     ) -> Union[np.ndarray, BiocFrame]:
-        """Find nearest positions that are downstream/follow each query range.
+        """For each query range, find the nearest range in self that it follows (self is upstream).
 
         Args:
             query:
@@ -1952,13 +1952,13 @@ class IRanges(ut.BiocObject):
         Returns:
             If select="last":
                 A numpy array of integers with length matching query, containing indices
-                into self for the closest downstream position of each query range. Value may be
+                into self for the closest upstream range of each query range. Value may be
                 None if there are no matches.
             If select="all":
                 A BiocFrame with two columns:
                 - query_hits: Indices into query ranges
                 - self_hits: Corresponding indices into self ranges that are upstream
-                Each row represents a query-self pair where self follows query.
+                Each row represents a query-self pair where query follows self.
         """
 
         if not isinstance(query, IRanges):

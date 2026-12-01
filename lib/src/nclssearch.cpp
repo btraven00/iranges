@@ -10,6 +10,7 @@
 #include <thread>
 #include <numeric>
 #include <cstdint>
+#include <limits>
 
 namespace py = pybind11;
 
@@ -73,8 +74,8 @@ py::object perform_follow(
             for (Index i = first, last = first + length; i < last; ++i) {
                 Position q_start = q_starts_ptr[i];
 
-                // Binary search on sorted ends to find the last subject ending before the query starts
-                auto it = std::upper_bound(sorted_ends.begin(), sorted_ends.end(), std::make_pair(q_start, Index(-1)));
+                // Last subject whose exclusive end <= query start; max index keeps ties at q_start (adjacent ranges)
+                auto it = std::upper_bound(sorted_ends.begin(), sorted_ends.end(), std::make_pair(q_start, std::numeric_limits<Index>::max()));
 
                 if (it == sorted_ends.begin()) {
                     results[i] = -1; // No preceding range

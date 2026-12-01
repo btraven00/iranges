@@ -135,6 +135,13 @@ def test_follow():
     assert np.all(res.get_column("query_hits") == [0])
 
 
+def test_follow_precede_adjacent():
+    # R: follow(IRanges(10, 10), IRanges(1, 9)) == 1; precede(IRanges(1, 9), IRanges(10, 10)) == 1
+    left, right = IRanges([1], [9]), IRanges([10], [1])
+    assert np.all(left.follow(right) == [0])
+    assert np.all(right.precede(left) == [0])
+
+
 def test_distance():
     x = IRanges([1], [5])
     y = IRanges([7], [4])
